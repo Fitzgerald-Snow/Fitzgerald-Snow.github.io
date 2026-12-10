@@ -115,8 +115,21 @@ window.SITE_CONTENT = {
   },
   "writings": {
     "title": "Writings",
-    "intro": "A selection of my writings.\n\nI have a WeChat official account(Chinese version of substack) called \"Stochastic Esthetics\", where I share some of my writings (articles published under the name of *snow* are mine), including some where I explain a computational neuroscience paper for a general audience.",
+    "intro": "I write as snow on Stochastic Esthetics, a WeChat account where I share essays on computational neuroscience and other interests.",
     "backLabel": "← Back to home",
-    "items": []
+    "items": [
+      {
+        "type": "Dec 2025",
+        "title": "How do we decide which goals to pursue",
+        "fileUrl": "writings/goal-selection.html",
+        "meta": "In English"
+      },
+      {
+        "type": "Aug 2025",
+        "title": "情绪是大脑建构的产物",
+        "fileUrl": "writings/emotion.html",
+        "meta": "How the brain constructs emotions · In Chinese"
+      }
+    ]
   }
 };
