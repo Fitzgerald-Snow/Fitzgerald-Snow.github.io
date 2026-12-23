@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情景记忆在价值决策中的作用 · Botao Zhang</title>
+  <link rel="stylesheet" href="../style.css?v=e6b3f47df9bb">
+  <link rel="stylesheet" href="article.css?v=3939c23c69a5">
+  <style>
+    .opening h1 { max-width: none; }
+    .prose h2:lang(en) { font-family: var(--reading-serif); letter-spacing: -.018em; }
+    .prose h3:lang(zh-Hans) { font-size: 1.06em; line-height: 1.65; letter-spacing: 0; }
+    .prose h3 strong { font-weight: 650; }
+    .prose h3 + ul { margin-top: .7em; }
+    .prose ul { padding-left: 1.15em; }
+    .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 1.65em; }
+    .prose > p:last-child { text-wrap: balance; }
+    .prose math { margin-inline: .08em; font-size: 1.07em; }
+    .equation { font-size: 1.12em; margin-block: 1.35em; }
+    .equation math { margin: 0; }
+    .equation mtd { padding: .12em .33em; }
+    .notes { line-break: auto; font: 400 19px/1.55 var(--reading-serif); }
+    .notes section + section { border-top: 1px solid var(--rule); padding-top: 1.7em; margin-top: 2em; }
+    .notes h3 { margin: 0 0 .8em; letter-spacing: -.01em; font-size: 1.19em; line-height: 1.38; font-weight: 400; }
+    .notes section > :last-child { margin-bottom: 0; }
+    .notes :is(ul, ol) { padding-left: 1.17em; margin: .6em 0 0; }
+    .notes ol { padding-left: 1.32em; }
+    .notes ul ul { list-style-type: circle; }
+    .notes ul ul ul { list-style-type: disc; }
+    .notes li::marker { color: #807766; font-size: .78em; }
+    .notes li + li { margin-top: .6em; }
+    .notes blockquote { padding-left: 1em; font-size: .98em; line-height: 1.55; margin: 1.1em 0; }
+    .notes .exp { color: #974f18; white-space: nowrap; font-size: .87em; }
+    .notes .measure { color: #265977; }
+    .notes .topic { color: #674069; }
+    .notes .contrast { color: #984032; }
+    .notes .conclusion { color: #356249; }
+    .notes .muted { color: #676259; }
+    .notes math { font-size: .94em; }
+    .notes u { text-underline-offset: .14em; }
+    .contents .experiments { padding-left: 1em; margin-top: .65em; }
+    .contents .experiments a { color: #676259; font-size: 15px; }
+    .contents .experiments li + li { margin-top: .45em; }
+    .contents .experiments a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .notes { font-size: 18px; line-height: 1.57; }
+      .notes h3 { font-size: 1.16em; }
+      .prose h2:lang(en) { font-size: 1.53em; }
+      .contents .experiments { display: flex; flex-wrap: wrap; gap: .45em 1em; padding-left: 0; }
+      .contents .experiments li + li { margin-top: 0; }
+    }
+    @media (max-width: 520px) {
+      .opening h1:lang(zh-Hans) { font-size: min(6.66vw, 31px); }
+      .notes :is(ul, ol) { padding-left: .99em; }
+      .notes ul ul { padding-left: .89em; }
+      .notes blockquote { padding-left: .72em; }
+      .equation { font-size: 1.04em; }
+    }
+    @media (max-width: 360px) {
+      .equation { font-size: .94em; }
+    }
+  </style>
+</head>
+<body class="reader" id="top">
+  <a class="skip" href="#prose">跳至正文</a>
+  <header class="sheet mast mono" lang="en">
+    <a class="mast-home" href="../index.html">Home</a>
+    <nav aria-label="Article navigation"><a href="../writings.html">← Writings</a></nav>
+  </header>
+  <div class="sheet">
+    <main>
+      <article aria-labelledby="title">
+        <header class="opening">
+          <h1 id="title">情景记忆在价值决策中的作用</h1>
+          <time class="mono" lang="en" datetime="2026-03-30">30 March 2026</time>
+        </header>
+        <div class="reading-layout">
+          <aside class="margin">
+            <details class="contents" open>
+              <summary>目录</summary>
+              <nav aria-label="目录">
+                <ul>
+                  <li lang="en"><a href="#model">Toy process model</a></li>
+                  <li lang="en"><a href="#notes">Structure of the paper</a>
+                    <ul class="experiments">
+                      <li><a href="#experiments-1-2">Exp. 1 &amp; 2</a></li>
+                      <li><a href="#experiment-3">Exp. 3</a></li>
+                      <li><a href="#experiment-4">Exp. 4</a></li>
+                      <li><a href="#experiment-5">Exp. 5</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </nav>
+            </details>
+          </aside>
+          <div class="prose" id="prose" tabindex="-1">
+            <p>最近对情景记忆有点感兴趣，正好一月的时候纽约大学的Marcelo Mattar和他组里博后Jonathan Nicholas发表了一篇关于情景记忆与价值决策的文章，一直想仔细看一下，这周末把这篇文章仔细读完了，和想象中差蛮远的。一开始以为是他们做出来一个很好的process model（机制性模型），但实际上他们只是设计了一个toy process model，用这个model做了一些非常简单的qualitative的simulation. （在discussion里面，他们也指出了这个process model只是为了提供一些预测性结果，而非真正触及情景记忆在决策中的真实机制）这个toy process model的设计主要借鉴了“decision by sampling”——通过从过去经验的采样来做决策——这一派的建模，属于一种非参数(non-parametric)统计。</p>
+            <p>回到论文本身，作者通过五个实验（每个实验用不一样的被试，总共535个最终被采取的被试数据，这些被试好像以NYU为了学分的大一学生为主xd）来证明情景记忆在价值决策中发挥作用，帮助人们在未知、不确定的场景下做决策。</p>
+            <p>五个实验均以这样的框架设计：被试会被告知有一些物品，它们会有一些特征，比如颜色和类别。他们在一个实验里会玩好几个round，而这些round之间是完全独立的。每一个round，经历四个阶段：encoding，distract，decision，memory test.</p>
+            <p>Encoding阶段，被试会看到几个物品以及相应的价值（为了确保被试在仔细看，每次展示完一个物品及其价值后，会立马测试他有没有记对物品的价值）</p>
+            <p>Distract阶段，被试会做一个经典的two-back工作记忆实验，从而确保在做decision making阶段的时候，encoding阶段的记忆以情景记忆的方式影响决策</p>
+            <p>Decision阶段，会给几个offer，这些offer是特征的具体取值，比如说红色（颜色）或者动物（类别）。在实验开始前被试会被告知，如果offer是红色的话，它的价值是这轮出现的所有红色物品对应价值之和。如果它的价值大于0，就应该取走它(take),否则就放弃(leave)</p>
+            <p>Memory test阶段，让被试自由回忆，按encoding阶段呈现顺序写下他记住的具体物品，随后让他写下每个具体物品他记忆中的价值。这个阶段主要用来测试被试的情景记忆本身如何。</p>
+            <p>下面先简单讲一下那个toy process model具体是怎么样的，然后再整理一下这篇文章的几个实验以及这些实验怎么证明作者的观点的。（后者我就直接放上我用英文记的笔记了）</p>
+            <h2 id="model" lang="en">toy process model pipeline:</h2>
+            <p><strong>输入：</strong> 一组 episodes <math alttext="\{(\mathbf{f}_i, r_i)\}_{i=1}^N" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo form="prefix" stretchy="false">{</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>𝐟</mi><mi>i</mi></msub><mo>,</mo><msub><mi>r</mi><mi>i</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><msubsup><mo form="postfix" stretchy="false">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup></mrow></math>，每个包含 feature vector <math alttext="\mathbf{f}_i" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>𝐟</mi><mi>i</mi></msub></math> 和 reward <math alttext="r_i" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>r</mi><mi>i</mi></msub></math>；当前 offer feature <math alttext="q" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math>（如"红色"）</p>
+            <p><strong>参数：</strong> <math alttext="\tau" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math> (sampling bias), <math alttext="\phi" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ϕ</mi></math> (stopping probability), <math alttext="\sigma" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math> (recall noise), <math alttext="t_{\mathrm{recall}}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>t</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub></math> (每次采样耗时), <math alttext="T_{\max}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mo>max</mo></msub></math> (最大决策时间)</p>
+            <h3><strong>1. 初始化</strong></h3>
+            <p><math alttext="S = \varnothing" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo>=</mo><mi>∅</mi></mrow></math>, <math alttext="V = 0" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow></math>, <math alttext="t = 0" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math></p>
+            <h3><strong>2. 计算采样概率（softmax with bias）</strong></h3>
+            <p>对每个未采样的 memory <math alttext="i \notin S" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>i</mi><mo>∉</mo><mi>S</mi></mrow></math>，给"跟 offer 相关的"一个 boost：</p>
+            <div class="equation"><math alttext="\ell_i = \begin{cases} \tau &amp; \text{if feature } q \in \mathbf{f}_i \\ 0 &amp; \text{otherwise} \end{cases}" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>ℓ</mo><mi>i</mi></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>τ</mi></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if feature </mtext><mspace width="0.333em"></mspace></mrow><mi>q</mi><mo>∈</mo><msub><mi>𝐟</mi><mi>i</mi></msub></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math></div>
+            <div class="equation"><math alttext="p_i = \frac{e^{\ell_i}}{\sum_{j \notin S} e^{\ell_j}}" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mo>ℓ</mo><mi>i</mi></msub></msup><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∉</mo><mi>S</mi></mrow></munder><msup><mi>e</mi><msub><mo>ℓ</mo><mi>j</mi></msub></msup></mrow></mfrac></mrow></math></div>
+            <p>相关记忆的采样概率被 <math alttext="e^\tau" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mi>τ</mi></msup></math> 倍放大。<math alttext="\tau" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math> 越大，搜索越 targeted.</p>
+            <h3><strong>3. 采样一个 memory</strong></h3>
+            <p>从 <math alttext="\mathrm{Categorical}(\mathbf{p})" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo form="prefix" stretchy="true">(</mo><mi>𝐩</mi><mo form="postfix" stretchy="true">)</mo></mrow></mrow></math> 中抽一个 memory <math alttext="i" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>，花费 <math alttext="t_{\mathrm{recall}}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>t</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub></math> 时间。</p>
+            <h3><strong>4. 回忆 reward（带噪声）</strong>（Eq: noise model）</h3>
+            <div class="equation"><math alttext="\hat{r}_i = r_i + \varepsilon_i, \quad \varepsilon_i \sim \mathcal{N}(0, \sigma^2)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover><mi>r</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>ε</mi><mi>i</mi></msub><mo>∼</mo><mi>𝒩</mi><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+            <p>把 <math alttext="\hat{r}_i" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mover><mi>r</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></math> 加进累积值：<math alttext="V \leftarrow V + \hat{r}_i" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo>←</mo><mi>V</mi><mo>+</mo><msub><mover><mi>r</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow></math>，<math alttext="S \leftarrow S \cup \{i\}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo>←</mo><mi>S</mi><mo>∪</mo><mo form="prefix" stretchy="false">{</mo><mi>i</mi><mo form="postfix" stretchy="false">}</mo></mrow></math></p>
+            <h3><strong>5. 决定是否继续</strong>（geometric stopping rule）</h3>
+            <ul>
+              <li>如果 <math alttext="t \geq T_{\max}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>≥</mo><msub><mi>T</mi><mo>max</mo></msub></mrow></math>，或所有 memory 都采样过了，强制停止</li>
+              <li>否则以概率 <math alttext="\phi" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ϕ</mi></math> 停止</li>
+              <li>如果不停止：回到第 2 步，用剩余 memories 重新归一化 <math alttext="\mathbf{p}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝐩</mi></math></li>
+            </ul>
+            <h3><strong>6. 做出选择</strong>（Eq: choice rule）</h3>
+            <ul>
+              <li><math alttext="V &gt; 0" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 且采样过至少一个相关 memory：<strong>take</strong></li>
+              <li>没采样到任何相关 memory：以 50% 概率猜</li>
+              <li>否则：<strong>leave</strong></li>
+            </ul>
+            <p><strong>输出：</strong> choice <math alttext="\in \{\text{take}, \text{leave}\}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mtext mathvariant="normal">take</mtext><mo>,</mo><mtext mathvariant="normal">leave</mtext><mo form="postfix" stretchy="false">}</mo></mrow></math>, <math alttext="\mathrm{RT} = |S| \times t_{\mathrm{recall}}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi></mrow><mo>=</mo><mrow><mo form="prefix" stretchy="true">|</mo><mi>S</mi><mo form="postfix" stretchy="true">|</mo></mrow><mo>×</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></math></p>
+            <h2 id="notes" lang="en">structure of the paper:</h2>
+            <div class="notes" lang="en">
+              <section id="experiments-1-2">
+              <h3>1. <span class="topic"><strong>Does human really utilize episodic memory</strong></span>, preferring it over feature based/incremental learning? <span class="exp">Exp1, Exp2</span>(exp2 is a higher dimension version of exp1, to corroborate)</h3>
+              <ul>
+              <li>Basic experiment settings: Encode-Distract-Decision-Memory test</li>
+              <li><strong><em>we used participants’ responses on the memory phase to analyse their choice behaviour</em></strong> (<span class="measure">memory phase</span> immediately after decision-making phase--recalling <span class="measure">elements</span> and corresponding <span class="measure">rewards</span>)</li>
+              <li>criteria:
+              <ol>
+              <li><strong><em>whether they took longer to respond to offers during rounds on which they recalled more items overall</em></strong> (yes, but)
+              <blockquote>found no consistent relationship between response times and the number of <span class="contrast">offer-relevant</span> memories recalled</blockquote></li>
+              <li><strong><em>if their decisions were based on the rewards they remembered being associated with each item, as predicted by an episodic strategy, their choices should be sensitive to the <span class="contrast">summed value</span> of these <span class="contrast">remembered rewards</span></em></strong>(instead of the complete set)</li>
+              </ol></li>
+              </ul>
+              <blockquote>despite the increased computational demands during decision-making, people prefer to maintain detailed episodic memories that can be flexibly accessed rather than attempting to track and update values for multiple features simultaneously.</blockquote>
+              </section>
+              <section id="experiment-3">
+              <h3>2. <span class="topic"><strong>Why?</strong></span> Why episodic memory over feature-based learning? What is the advantage of episodic memory? <span class="exp">Exp3</span></h3>
+              <ul>
+              <li><strong><em>episodic memory’s key benefit lies in its ability to</em></strong> <span class="conclusion"><strong>enable flexible decisions</strong></span> <strong><em>when future task demands are uncertain—a common situation in the real world</em></strong></li>
+              <li><strong><em>manipulated whether participants knew in advance which features would be relevant for their decisions</em></strong>(before or after encoding phase)
+              <ul>
+              <li>participants were told before encoding that they would later receive offers about colour or category, but not both <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> feature-based strategy is more feasible</li>
+              <li>Still perform as good as in previous experiments. oracle before encoding leads to better performance(by 8%-9%)</li>
+              <li><em>in the after condition, participants took longer to make decisions when they recalled more memories</em> ... <em>found little evidence for this relationship in the before condition</em> ... <em>examined the extent to which true and recalled offer value predicted participants’ choices in both conditions</em></li>
+              <li><span class="muted"><em>In models pooling across samples, we further assessed the interaction between these conditions, finding evidence for a greater effect of</em> <math alttext="\uparrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>↑</mo></math></span></li>
+              </ul></li>
+              <li><strong><em>the source of these differences in strategy recruitment...examined participants’ performance on the memory phase</em></strong>
+              <ul>
+              <li>(due to)changes in <math alttext="①" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>①</mi></math> <span class="measure">how experiences were initially encoded</span> <u>OR</u> <math alttext="②" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>②</mi></math> <span class="measure">whether they were later accessed during decision-making</span> ?</li>
+              <li>If <math alttext="①" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>①</mi></math> how experiences were initially encoded <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> show impaired subsequent memory for individual episodes in the before condition(<span class="contrast">impaired recall</span>)</li>
+              <li>If <math alttext="②" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>②</mi></math> whether they were later accessed during decision-making <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> comparable memory performance between conditions</li>
+              <li>Past evidence showed that these distinct systems often operate in parallel during learning</li>
+              <li><em>participants maintained strong memories of the episodes encountered in each round regardless of condition</em> (<span class="contrast">parallel maintenance</span>)</li>
+              <li><math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> <strong><em>people selectively use episodic memory for decision-making when feature relevance is unknown during encoding</em></strong></li>
+              </ul></li>
+              </ul>
+              </section>
+              <section id="experiment-4">
+              <h3>3. Does this <span class="topic"><strong>parallel maintenance</strong></span> of episodic memories provide its own <span class="topic"><strong>adaptive benefits for decision-making</strong></span>? <span class="exp">Exp4</span></h3>
+              <ul>
+              <li>Exp3: episodic memory facilitates decision making when it's not clear which features are important <span class="muted">(after/before)</span></li>
+              <li>Exp4: <strong>episodic memory facilitates future decision making when at first only specific features are important</strong> <span class="muted">(before+unexpected/before)</span></li>
+              <li>Exp4 set up: Exp3 + an additional final round in which all possible offers were presented(surprise! because before the encoding phase, they were told <small>(e.g.)</small> only "red" is relevant)</li>
+              <li><span class="muted"><strong><em>We additionally modified the task to create conditions that would encourage greater reliance on the feature-based strategy.</em></strong></span> (in Exp3, subjects were told only color is relevant, now they are told only red is relevant, pushing them towards feature-based learning)</li>
+              <li><em>participants performed substantially better in the before condition relative to both samples in experiment three.</em> (now that only red is relevant, feature-based learning gets even better)
+              <ul>
+              <li><em>equivalent memory performance</em> <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> episodic memory intact</li>
+              <li>same technique used in Exp1 (RT-reaction time &amp; recalled memory correlation; choice &amp; true value/recalled value correlation) showed <em>this increase in performance in the before condition was due to participants’ greater reliance on the feature-based strategy.</em></li>
+              </ul></li>
+              <li><strong><em>participants who completed their final round in the before condition showed</em></strong> <span class="contrast"><strong><em>impaired performance on unexpected offers</em></strong></span> <strong><em>compared with their performance on prior rounds in this(before) condition</em></strong>, <span class="conclusion">but</span> <math alttext="\downarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>↓</mo></math></li>
+              <li><strong><em>participants’ performance on unexpected offers</em></strong> <span class="contrast"><strong><em>matched</em></strong></span> <strong><em>that of the prior rounds in the after condition</em></strong> <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> <strong><em>they could successfully fall back on episodic memories when the feature-based strategy was insufficient</em></strong></li>
+              </ul>
+              <blockquote>episodic memory may serve as a ‘backup’ to aid decisions when initially irrelevant features become unexpectedly relevant.</blockquote>
+              </section>
+              <section id="experiment-5">
+              <h3>4. How will episodic memory behave under more <span class="topic"><strong>realistic situations</strong></span>? <span class="exp">Exp5</span></h3>
+              <ul>
+              <li>In Exp1, "found no consistent relationship between response times and the number of <span class="contrast">offer-relevant</span> memories recalled" <math alttext="\Rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇒</mo></math> meaning <span class="conclusion">episodic memory is not very targeted</span>, which will bring problems when
+              <ul>
+              <li><em>real-world ... the space of possible memories is vast</em></li>
+              <li><em>real-world experience ... consist of a vast and nearly unlimited number of features</em></li>
+              </ul></li>
+              <li><em>structuring our experiments as a series of rounds ... may have encouraged them to maintain episodic memories to improve memory test performance</em></li>
+              <li>use <strong><em>a larger memory set, naturalistic stimuli and a continuous format with a surprise memory test.</em></strong> (do not tell the subjects about the memory test in the instructions)</li>
+              <li>Participants still performed well on this task</li>
+              <li>If episodic memory becomes more targeted in realistic situations...
+              <ul>
+              <li>the number of offer-relevant memories recalled by participants would emerge as a stronger predictor of response times than in previous experiments</li>
+              </ul></li>
+              <li>participants <span class="measure">took longer to make decisions</span> when they recalled more memories that were <span class="measure">relevant to each offer</span>
+              <ul>
+              <li>In Exp1, there is no such relations. Only between RT(reaction time) and size of all recalled memories</li>
+              <li>But here, there is still relation between RT and size of all recalled memories. So we need more evidence</li>
+              </ul></li>
+              <li><span class="conclusion">task performance should be related to the selectivity of retrieval during choice</span>
+              <ul>
+              <li>if so, then for subjects who perform poorly, their response times will be more strongly related to the number of <span class="contrast">offer-irrelevant memories</span> they recalled</li>
+              <li>which was indeed the case for human participants</li>
+              <li>a <span class="contrast">toy process model</span> simulation "proved" that retrieval selectivity positively influence task performance, as well as showing relations between performance and RT(fig. 5e)
+              <ul>
+              <li>parameters in the process model:
+              <ul>
+              <li><span class="measure">the sampling bias (τ)</span> <math alttext="\rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>→</mo></math> retrieval selectivity i.e. retrieve more offer-related memories</li>
+              <li><span class="measure">the probability of stopping (φ)</span> <math alttext="\rightarrow" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo>→</mo></math> how 'patient' you are with making decisions</li>
+              <li>how long it takes to retrieve a memory</li>
+              <li>Agents with lower τ and higher φ are less accurate</li>
+              </ul></li>
+              <li>only simulation, no model fitting.</li>
+              </ul></li>
+              </ul></li>
+              </ul>
+              <blockquote>... they do not reveal the specific mechanisms by which memories are accessed. Our behavioural measures were designed to be predicted by basic properties of episodic memory recall and so remain agnostic towards any particular model or sampling algorithm.</blockquote>
+              </section>
+            </div>
+            <hr>
+            <p>接下来可能会来更点关于 episodic memory，meta-learning, inductive bias 的内容/文章（）</p>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="reader-footer mono"><a href="../writings.html" lang="en">← Writings</a><a href="#top">回到开头 ↑</a></footer>
+  </div>
+  <script>
+    const narrow = window.matchMedia('(max-width: 760px)');
+    const contents = document.querySelector('.contents');
+    contents.open = !narrow.matches;
+    narrow.addEventListener('change', event => { contents.open = !event.matches; });
+  </script>
+</body>
+</html>

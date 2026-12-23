@@ -125,6 +125,12 @@ window.SITE_CONTENT = {
         "meta": "Mixed selectivity: neuronal computations for complex cognition (Part I) · In Chinese"
       },
       {
+        "type": "Mar 2026",
+        "title": "情景记忆在价值决策中的作用",
+        "fileUrl": "writings/episodic-memory.html",
+        "meta": "The role of episodic memory in value-based decision-making · In Chinese"
+      },
+      {
         "type": "Dec 2025",
         "title": "How do we decide which goals to pursue",
         "fileUrl": "writings/goal-selection.html",
