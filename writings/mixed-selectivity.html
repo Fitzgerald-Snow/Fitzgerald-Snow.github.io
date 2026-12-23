@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>混合选择性：支撑复杂认知的神经元计算（上） · Botao Zhang</title>
+  <link rel="stylesheet" href="../style.css?v=e6b3f47df9bb">
+  <link rel="stylesheet" href="article.css?v=3939c23c69a5">
+  <style>
+    .opening h1 { max-width: none; }
+    .subtitle { display: inline-block; font-size: .62em; color: var(--body); }
+    .subtitle span { color: var(--muted); }
+    .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 1.65em; }
+    .prose math { font-size: 1.07em; margin-inline: .09em; }
+    .prose .encoding { max-width: 460px; margin-inline: auto; }
+    .prose .encoding + .encoding { margin-top: -1.6em; }
+    @media (max-width: 630px) {
+      .opening h1:lang(zh-Hans) { font-size: min(10.5vw, 42px); }
+      .subtitle { display: block; font-size: min(5.7vw, 24px); margin-top: .3em; }
+      .subtitle span { display: none; }
+    }
+  </style>
+</head>
+<body class="reader" id="top">
+  <a class="skip" href="#prose">跳至正文</a>
+  <header class="sheet mast mono" lang="en">
+    <a class="mast-home" href="../index.html">Home</a>
+    <nav aria-label="Article navigation"><a href="../writings.html">← Writings</a></nav>
+  </header>
+  <div class="sheet">
+    <main>
+      <article aria-labelledby="title">
+        <header class="opening">
+          <h1 id="title">混合选择性<span class="subtitle"><span>：</span>支撑复杂认知的神经元计算（上）</span></h1>
+          <time class="mono" lang="en" datetime="2026-09-04">4 September 2026</time>
+        </header>
+        <div class="reading-layout">
+          <aside class="margin">
+            <details class="contents" open>
+              <summary>目录</summary>
+              <nav aria-label="目录">
+                <ul>
+                  <li><a href="#definitions">选择性的基本定义</a></li>
+                  <li><a href="#example">例子</a></li>
+                </ul>
+              </nav>
+            </details>
+          </aside>
+          <div class="prose" id="prose" tabindex="-1">
+            <p>这次来详细讲一下神经元的mixed selectivity（混合选择性），主要参考文章是Rigotti, M., Barak, O., Warden, M. <em>et al.</em> The importance of mixed selectivity in complex cognitive tasks. <em>Nature</em> 497, 585–590 (2013). 这篇文章的几个作者Xiao-Jing Wang, Nathaniel Daw, Earl K. Miller和Stefano Fusi都是(计算)神经科学领域里骨灰级的人物。另一篇主要参考文章是Tye et al. (2024), <em>Mixed selectivity: Cellular computations for complexity</em>, Neuron.</p>
+            <hr>
+            <p>20 世纪 50 年代末，David Hubel 和 Torsten Wiesel 在猫的初级视觉皮层中发现，一些神经元会对特定朝向的亮条或边缘产生强烈反应：有的偏好竖直，有的偏好倾斜；把条纹转过一定角度，反应便会明显减弱。</p>
+            <p>顺着这条线索，他们描绘出视觉系统中的一套层级结构。初级视觉皮层里的 simple cell 不仅挑选朝向，还在意亮条出现在感受野中的具体位置；complex cell 同样具有朝向偏好，却对位置更加宽容。Hubel 和 Wiesel 提出，后者可能汇集了多个朝向相同、位置不同的 simple cell 的输入。</p>
+            <p>这项开创性工作是一次重大飞跃，因为它首次清楚地展示了单个神经元所具有的功能。simple cell和complex cell会<strong>对单一特征产生放电反应</strong>(我们称之为pure selectivity)。在此后的一段时期里，大多数关于大脑皮层功能的理论都以pure selectivity为主要出发点，而那些更难以解释的观测数据就被抛诸脑后甚至被当成噪音，并且这种现象在前额叶(PFC)等高级脑区结构中尤为常见。最初，单神经元可以同时承担多种功能这一想法被视为异端，在24年的一篇文章中作者提到了一则轶事：有一个作者曾在一次重要的会议上被指责为将大脑皮层搅成一锅粥。</p>
+            <p>但是后来在猴子上的一些实验发现PFC里有的神经元同时编码多个变量，比如说在威斯康星卡片分类任务中，一个前额叶皮层(PFC)神经元的反应，可能与感觉刺激、任务规则、运动反应，或这些变量的任意组合相关。</p>
+            <p>随着机器学习中分类器和高维表征等概念被引入神经科学，以及神经群体活动分析方法的发展，研究者开始用另一种方式理解这些看似杂乱的响应。2013 年，Mattia Rigotti 等人重新分析了猴子执行序列记忆任务时记录到的 PFC 神经活动。他们提出，一个神经元难以被简单归类为“视觉神经元”“规则神经元”或“运动神经元”，并不意味着它没有功能；相反，它可能正在同时编码多个变量及其组合。这种编码方式被称为混合选择性(mixed selectivity).</p>
+            <figure class="encoding"><a href="images/mixed-selectivity-1.webp"><img src="images/mixed-selectivity-1.webp" width="1448" height="1086" loading="lazy" alt="纯选择性示意图。视觉、听觉和躯体感觉信息各走一条专用轨道。"></a></figure>
+            <figure class="encoding"><a href="images/mixed-selectivity-2.webp"><img src="images/mixed-selectivity-2.webp" width="1448" height="1086" loading="lazy" alt="混合选择性示意图。多条公路交汇，车辆可以根据情境驶向不同的出口。"></a></figure>
+            <p>这群神经科学家们认为，mixed selectivity有助于PFC神经元群体更加灵活地应对各种任务。在理解mixed selectivity具体如何发挥作用之前，我们先严格定义和区分三种不同的选择性：pure selectivity、linear mixed selectivity 和 nonlinear mixed selectivity.</p>
+            <h2 id="definitions">选择性的基本定义</h2>
+            <p>在神经科学中，如果一个任务变量取不同值时，某个神经元的平均放电活动也会系统性地发生变化，我们就说这个神经元对该变量具有选择性(selectivity). 例如，如果一个神经元在 recall task 和 recognition task 中的平均放电率显著不同，那么它就对“任务类型”具有选择性。刺激的身份、任务规则、当前情境以及运动反应，都可以成为这里所说的变量。</p>
+            <p>如果一个神经元的活动只受到一个任务变量的调制，它表现出的就是纯选择性(pure selectivity). 而当同一个神经元的活动受到多个统计上相互独立的变量的稳定调制时，它就具有混合选择性(mixed selectivity).</p>
+            <p>Mixed selectivity 进一步分为 linear mixed selectivity 和 nonlinear mixed selectivity.(后者才是真正发挥作用，增加PFC灵活性的选择性类型)</p>
+            <p>先说 linear mixed selectivity（线性混合选择性）。这种神经元同时被好几个变量调制，但各个变量的贡献是各管各的, 它们的总贡献就是所有变量的贡献的线性加和。写成式子就是 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r=w_1x_1+w_2x_2+⋯"><mi>r</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r"><mi>r</mi></math>是该神经元的放电率，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="x_i"><msub><mi>x</mi><mi>i</mi></msub></math> 是各个变量的取值，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="w_i"><msub><mi>w</mi><mi>i</mi></msub></math> 是相应的权重。</p>
+            <p>Nonlinear mixed selectivity（非线性混合选择性）则是放电率写不成变量线性加权和的情形。直观地说，变量之间发生了相互作用：变量 B 的取值改变了这个神经元对变量 A 的反应方式，于是"分别测、再相加"的办法失效了。最简单的形式，是在加权和之外多出一个乘积项 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="x_1x_2"><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></math>. 比如一个神经元只在某个线索出现、并且当前处于某个特定语境时才放电：线索单独出现它不响应，语境单独出现它也不响应，两者一起出现时它强烈放电，这个神经元就具有非线性混合选择性。产生这种非线性有许多种办法，一个最简单的办法就是改变神经元放电的阈值，也可以通过突触信号的非线性整合(dendritic nonlinearity).</p>
+            <p>（在实际的数据分析里，是靠做回归来判断是否是nonlinear的混合选择性：先只用各变量的主效应去拟合放电率，再加入变量两两相乘的交互项重新拟合。如果加了交互项之后，交叉验证的预测精度显著提高，就说这个神经元具有 nonlinear mixed selectivity。这和ANOVA里的"交互效应"是一回事。）</p>
+            <p>下面这张来自Tye et al. (2024) 的Fig.1给出了一个简单的选择性分类的例子。</p>
+            <figure><a href="images/mixed-selectivity-3.webp"><img src="images/mixed-selectivity-3.webp" width="1350" height="1346" loading="lazy" alt="Tye 等人图 1B。根据神经元对情境与线索的四种组合的反应，区分纯选择性、线性混合选择性和非线性混合选择性。"></a></figure>
+            <p>比如说看到最后这个nonlinear mixed selectivity的例子，如果只有context信号激活（黑色），或者只有cue信号激活，可以看到总输入电流的分布（紫黄色块里的白色曲线）总是在阈值下面，所以神经元不会放电，但是如果context和cue同时激活，总输入电流就大于阈值，神经元就会放电了，可以看到在这种情况下，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="0+0\neq 0"><mn>0</mn><mo>+</mo><mn>0</mn><mo>≠</mo><mn>0</mn></math>,也即这个神经元对这两个变量具有非线性选择性.</p>
+            <h2 id="example">例子</h2>
+            <p>如果上面的定义太过抽象，我们可以来看一个更具体的例子，并且从这个例子中，我们也可以初步窥见非线性混合选择性(nonlinear mixed-selectivity)的作用. 在下面这张图里，C代表context环境变量，S代表stimulus刺激变量，它们可以取0，1二值。</p>
+            <figure><a href="images/mixed-selectivity-4.webp"><img src="images/mixed-selectivity-4.webp" width="1902" height="558" loading="lazy" alt="Tye 等人图 2 的三种群体表征。改变第三个神经元的反应后，A 和 B 中的四点共面，C 中的四点构成四面体。"></a></figure>
+            <p>一般在描绘或理解神经元群体的性质时，我们会作出一个高维的空间，这个空间总共N个维度，代表了N个神经元，每当我们记录到某个时间或某个状态下这些神经元的放电情况，我们就在这个高维空间里标一个点，代表了这个时间点或状态；而这个点在各个维度上的分量，就是这个维度对应的神经元，在这个时间点或状态下的放电率。上图的ABC就分别代表了3个不同神经元群体（虽然<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_1"><msub><mi>r</mi><mn>1</mn></msub></math>,<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{2}"><msub><mi>r</mi><mn>2</mn></msub></math>这两个神经元是共享的）在不同C-S组合状态下的活动情况。</p>
+            <p>在上图中，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_1"><msub><mi>r</mi><mn>1</mn></msub></math> 神经元只对C这个context变量反应，并且它的放电率就等于C的取值(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="C\in\{0,1\}"><mi>C</mi><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math>), <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_2"><msub><mi>r</mi><mn>2</mn></msub></math> 神经元只对S这个刺激变量反应，并且它的放电率就等于S的取值(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S\in\{0,1\}"><mi>S</mi><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math>), 所以这两个神经元都是pure selectivity的。这两个神经元分别代表了我们这个神经元空间的 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="x,y"><mi>x</mi><mo>,</mo><mi>y</mi></math> 轴。现在我们来看 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="z"><mi>z</mi></math> 轴，ABC三种情况分别用了不同的神经元。A中，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_3"><msub><mi>r</mi><mn>3</mn></msub></math>神经元只对S这个刺激变量反应，但它的放电率等于<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="1-S"><mn>1</mn><mo>−</mo><mi>S</mi></math>. 所以这个神经元也是pure selectivity的。B中，神经元<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_4"><msub><mi>r</mi><mn>4</mn></msub></math>的放电率等于 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="1-\frac{S+C}{2}"><mn>1</mn><mo>−</mo><mfrac><mrow><mi>S</mi><mo>+</mo><mi>C</mi></mrow><mn>2</mn></mfrac></math>, 根据定义，我们知道它具有混合选择性，但是是线性的。现在我们来看A和B图中的神经空间，可以发现这些点都在一个平面上，也就是高维神经空间的一个低维子空间，并且在B这个情况下，虽然有一个神经元有混合选择性，但是它的放电率是不同变量的线性组合，也就导致了神经元群体的活动空间还是被困在pure selectivity张成的低维子空间里。</p>
+            <p>但是在C这个情况下，神经元 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{5}"><msub><mi>r</mi><mn>5</mn></msub></math> 的放电率为 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="1-S*C"><mn>1</mn><mo>−</mo><mi>S</mi><mo>∗</mo><mi>C</mi></math>. 这个神经元同时被S和C调制，并且它的放电率是非线性的、含有S和C的交互项。当我们考虑 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{1},r_{2},r_{5}"><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>r</mi><mn>5</mn></msub></math> 的神经空间时，会发现不同条件下的这些点就不再全在一个平面上了，变成了一个高维的表征。</p>
+            <p>那么这样的一个<strong>高维</strong>的表征有什么作用呢？Tye et al. (2024)这篇文章里作者给出了一个小鼠的例子。</p>
+            <figure><a href="images/mixed-selectivity-5.webp"><img src="images/mixed-selectivity-5.webp" width="1690" height="748" loading="lazy" alt="Tye 等人图 3A。小鼠闻到同伴呼出的香蕉或草莓气味，随后只吃与气味匹配的水果。"></a></figure>
+            <p>想象一只小鼠在环境里碰到一种没见过的果子。独自一鼠的时候，它多半不敢吃，因为陌生的食物可能有毒。但如果它刚刚遇到过一只同伴，而同伴呼出的气里带着这种果子的味道，情况就变了：同伴吃过、而且还活着，这就是一种社会性的安全认证，果子大概率能吃。</p>
+            <p>在实验环境里，先让小鼠遇到一只同伴，同伴嘴里要么是香蕉味(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="C=0"><mi>C</mi><mo>=</mo><mn>0</mn></math>)，要么是草莓味(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="C=1"><mi>C</mi><mo>=</mo><mn>1</mn></math>)；随后小鼠面前出现两种新水果，香蕉(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=0"><mi>S</mi><mo>=</mo><mn>0</mn></math>)和草莓(<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=1"><mi>S</mi><mo>=</mo><mn>1</mn></math>). 小鼠正确的行为是，如果眼前的水果和刚才闻到的味道匹配上就吃，不一样就不吃。</p>
+            <figure><a href="images/mixed-selectivity-6.webp"><img src="images/mixed-selectivity-6.webp" width="1004" height="772" loading="lazy" alt="Tye 等人图 3B、C。紫色表示吃，橙色表示不吃。右列的匹配任务中，只有下排能用蓝色平面分开两种颜色。"></a></figure>
+            <p>现在我们回到神经元上面，假设有一个神经元接收<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{1},r_{2},r_{3}"><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>r</mi><mn>3</mn></msub></math>（或者 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{1},r_{2},r_{5}"><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>r</mi><mn>5</mn></msub></math>）的输入，它的输出决定小鼠吃还是不吃。我们给它一个最朴素的工作方式：把各路输入加权求和，和一个阈值比较，超过就放电，不超过就沉默。这就是所谓的线性读出(linear readout)，类似于机器学习里的线性分类器。如果在神经空间里把这个运作方式表示出来，就是画一个超平面（在这个例子里就是一个二维平面，因为总共是3个神经元，<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="ax+by+cz = d"><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mi>y</mi><mo>+</mo><mi>c</mi><mi>z</mi><mo>=</mo><mi>d</mi></math> 代表了一个二维平面），平面一侧的点让下游神经元放电，另一侧的点让它沉默。于是"下游神经元能不能完成某个任务"这个问题，就变成了一个几何问题：把四个条件对应的点按照期望的输出染成两种颜色，能不能找到一张平面，恰好把两种颜色分开？</p>
+            <p>对于一个简单的任务，比如说小鼠不管闻到什么，只要眼前是草莓就吃，也就是 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=1"><mi>S</mi><mo>=</mo><mn>1</mn></math> 时放电、<math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=0"><mi>S</mi><mo>=</mo><mn>0</mn></math> 时沉默。图中紫色的点是需要放电的条件，橙色是需要沉默的条件，蓝色的面就是读出神经元的那张平面。在纯选择性的群体里这毫无困难，一张平面就把两个 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=1"><mi>S</mi><mo>=</mo><mn>1</mn></math> 的点和两个 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="S=0"><mi>S</mi><mo>=</mo><mn>0</mn></math> 的点分开了.</p>
+            <p>但是对于之前我们说的那个复杂的任务，也就是只有眼前的果子和闻到另一只小鼠身上的气味一样才吃的情况下，pure selectivity神经元群体就失败了，如图中所示，四个点位于同一个平面，而恰好的对角的点有着相同的颜色。这时无论怎么放那张分割平面，都不可能把两条对角线分开。这就是机器学习里著名的 XOR 问题（1969 年 Minsky 和 Papert 正是用它说明单层感知机(perceptron)做不了什么）。但是如果我们看  <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_{1},r_{2},r_{5}"><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>r</mi><mn>5</mn></msub></math> 的神经空间，四个点构成了一个四面体，无论如何染色，都一定都找到一个平面把不同颜色的分割开来，自然在这个复杂的任务里也可以胜任。</p>
+            <p>四个点的例子里，这样的"对角线染色"是仅有的线性分不开的情形。但变量数一多，需要高维才能实现的染色方式会指数式地增长，并且很快成为绝大多数。同时，光有nonlinear mixed selectivity还不够，要让表征的维度真正撑到最大，还需要不同的神经元混合不同的变量组合，也就是响应要足够diverse. 一群完全一样的 <math xmlns="http://www.w3.org/1998/Math/MathML" alttext="r_5"><msub><mi>r</mi><mn>5</mn></msub></math> 加在一起，维度一点也不会增加。</p>
+            <hr>
+            <p>下篇会接着往下讲，主要是13年那篇文章里研究者们如何利用在猕猴PFC记录到的实验数据里发现/证明有神经元具有(非线性)混合选择性。</p>
+            <p>马上进入PhD申请季了，写完下篇之后估计就没有太多时间来再更新这样的文章了，可能之后一段时间（如果打算更的话）就主要写easy一点的了，或者一些其他的东西。</p>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="reader-footer mono"><a href="../writings.html" lang="en">← Writings</a><a href="#top">回到开头 ↑</a></footer>
+  </div>
+  <script>
+    const narrow = window.matchMedia('(max-width: 760px)');
+    const contents = document.querySelector('.contents');
+    contents.open = !narrow.matches;
+    narrow.addEventListener('change', event => { contents.open = !event.matches; });
+  </script>
+</body>
+</html>

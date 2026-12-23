@@ -119,6 +119,12 @@ window.SITE_CONTENT = {
     "backLabel": "← Back to home",
     "items": [
       {
+        "type": "Sep 2026",
+        "title": "混合选择性：支撑复杂认知的神经元计算（上）",
+        "fileUrl": "writings/mixed-selectivity.html",
+        "meta": "Mixed selectivity: neuronal computations for complex cognition (Part I) · In Chinese"
+      },
+      {
         "type": "Dec 2025",
         "title": "How do we decide which goals to pursue",
         "fileUrl": "writings/goal-selection.html",
